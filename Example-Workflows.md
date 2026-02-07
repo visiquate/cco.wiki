@@ -8,12 +8,12 @@ This page demonstrates the Claude Orchestra in action with real workflow example
 User: "Add JWT authentication to Python API"
 
 Agents spawned (6 total):
-- Chief Architect (Opus 4.1): Design auth flow
-- TDD Coding Agent (Sonnet 4.5): Write tests FIRST
-- Python Specialist (Haiku 4.5): Implement JWT
-- Security Auditor (Sonnet 4.5): Security review
-- Test Engineer (Sonnet 4.5): Validate coverage
-- Technical Writer (Haiku 4.5): Document endpoints
+- Chief Architect (Opus): Design auth flow
+- TDD Coding Agent (Sonnet): Write tests FIRST
+- Python Specialist (Haiku): Implement JWT
+- Security Auditor (Sonnet): Security review
+- Test Engineer (Sonnet): Validate coverage
+- Technical Writer (Haiku): Document endpoints
 
 Result: JWT auth with tests, security audit, and docs
 ```
@@ -24,18 +24,18 @@ Result: JWT auth with tests, security audit, and docs
 User: "Build Flutter app with Go backend"
 
 Agents spawned (12 total):
-- Chief Architect (Opus 4.1): 2-tier architecture
-- TDD Coding Agent (Sonnet 4.5): Comprehensive tests
-- Flutter Specialist (Haiku 4.5): Mobile app
-- Go Specialist (Haiku 4.5): REST API
-- API Explorer (Sonnet 4.5): Integration design
-- Database Architect (Sonnet 4.5): Schema design
-- Security Auditor (Sonnet 4.5): Security audit
-- Test Engineer (Sonnet 4.5): Integration tests
-- DevOps Engineer (Sonnet 4.5): Docker/K8s
-- Code Reviewer (Sonnet 4.5): Code quality
-- Technical Writer (Haiku 4.5): System docs
-- API Documenter (Haiku 4.5): API docs
+- Chief Architect (Opus): 2-tier architecture
+- TDD Coding Agent (Sonnet): Comprehensive tests
+- Flutter Specialist (Haiku): Mobile app
+- Go Specialist (Haiku): REST API
+- API Explorer (Sonnet): Integration design
+- Database Architect (Sonnet): Schema design
+- Security Auditor (Sonnet): Security audit
+- Test Engineer (Sonnet): Integration tests
+- DevOps Engineer (Sonnet): Docker/K8s
+- Code Reviewer (Sonnet): Code quality
+- Technical Writer (Haiku): System docs
+- API Documenter (Haiku): API docs
 
 Result: Complete system with tests, deployment, and docs
 Time: 2-3 hours vs 8-10 hours sequential

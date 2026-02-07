@@ -14,9 +14,9 @@
 
 | Model | Agent Count | Role |
 |-------|-------------|------|
-| **Opus 4.1** | 1 | Chief Architect -- strategic decisions, architecture design, coordination |
-| **Sonnet 4.5** | 35 | Intelligent managers, code reviewers, security auditors, QA engineers, complex implementations |
-| **Haiku 4.5** | 81 | Language specialists, basic coding, simple documentation, lightweight utilities |
+| **Opus** | 1 | Chief Architect -- strategic decisions, architecture design, coordination |
+| **Sonnet** | 35 | Intelligent managers, code reviewers, security auditors, QA engineers, complex implementations |
+| **Haiku** | 81 | Language specialists, basic coding, simple documentation, lightweight utilities |
 | **Total** | **117** | |
 
 ## Quick Start
@@ -58,7 +58,7 @@ cco orchestra stats
 
 ```
 +---------------------------------------------------------+
-|         Chief Architect (Opus 4.1)                      |
+|         Chief Architect (Opus)                      |
 |    Strategic Decisions & Coordination                   |
 +---------------------------+-----------------------------+
                             |
@@ -86,11 +86,11 @@ Total: 117 agents (1 Opus + 35 Sonnet + 81 Haiku)
 
 CCO follows a Test-Driven Development workflow:
 
-1. **Requirements Analysis** -- Chief Architect designs the system (Opus 4.1)
-2. **Test-First Development** -- TDD Agent writes failing tests first (Sonnet 4.5)
-3. **Parallel Implementation** -- Language specialists implement features (Haiku 4.5)
-4. **Quality Assurance** -- Security auditors and test engineers validate (Sonnet 4.5)
-5. **Documentation** -- Documentation agents update docs in parallel (Haiku 4.5)
+1. **Requirements Analysis** -- Chief Architect designs the system (Opus)
+2. **Test-First Development** -- TDD Agent writes failing tests first (Sonnet)
+3. **Parallel Implementation** -- Language specialists implement features (Haiku)
+4. **Quality Assurance** -- Security auditors and test engineers validate (Sonnet)
+5. **Documentation** -- Documentation agents update docs in parallel (Haiku)
 
 ---
 

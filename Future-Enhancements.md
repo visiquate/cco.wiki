@@ -8,9 +8,9 @@ Planned enhancements for the Claude Orchestra system, including ccproxy integrat
 
 The Claude Orchestra currently operates with direct Claude API integration using 117 specialized agents across 3 model tiers:
 
-- **1 agent** uses Opus 4.1 (Chief Architect)
-- **35 agents** use Sonnet 4.5 (intelligent managers, reviewers, complex coding)
-- **81 agents** use Haiku 4.5 (basic coders, simple documentation, utilities)
+- **1 agent** uses Opus (Chief Architect)
+- **35 agents** use Sonnet (intelligent managers, reviewers, complex coding)
+- **81 agents** use Haiku (basic coders, simple documentation, utilities)
 
 All agents coordinate through the Knowledge Manager system with zero dependencies on external routing infrastructure.
 
@@ -52,8 +52,8 @@ The ccproxy deployment requires a dedicated Mac mini or similar machine with:
 | OS | macOS (latest) | macOS (latest) |
 
 **RAM allocation estimates:**
-- ~20 GB for qwen2.5-coder:32b-instruct (Sonnet 4.5 equivalent)
-- ~5 GB for qwen-fast:latest (Haiku 4.5 equivalent)
+- ~20 GB for qwen2.5-coder:32b-instruct (Sonnet equivalent)
+- ~5 GB for qwen-fast:latest (Haiku equivalent)
 - ~35 GB for qwen-quality-128k:latest (complex reasoning)
 
 ### Architecture Overview
@@ -429,10 +429,4 @@ SQLite scales to millions of entries. FTS5 handles gigabytes efficiently. No con
 
 ---
 
-See also:
-- [Home](Home)
-- [Features Overview](Features-Overview)
-- [Agent System](Agent-System)
-- [Configuration](Configuration)
-- [Development Guide](Development-Guide)
-- [Orchestration Sidecar](Orchestration-Sidecar)
+**See also:** [Home](Home) | [Features Overview](Features-Overview) | [Agent System](Agent-System) | [Configuration](Configuration) | [Development Guide](Development-Guide) | [Orchestration Sidecar](Orchestration-Sidecar)

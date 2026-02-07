@@ -195,7 +195,7 @@ Ensures continuity when primary models hit limits:
 
 | Trigger | Action |
 |---------|--------|
-| Token Limit (80%) | Proactive switch from Opus 4.1 to Sonnet 4.5 |
+| Token Limit (80%) | Proactive switch from Opus to Sonnet |
 | Rate Limit | Reactive switch to fallback model |
 | Availability | Switch if primary model unavailable |
 

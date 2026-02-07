@@ -4,7 +4,7 @@ A comprehensive guide for using the Claude Orchestra system, including invocatio
 
 ## Overview
 
-Claude Orchestra is a multi-agent development system with **117 specialized agents** (1 Opus 4.1 + 35 Sonnet 4.5 + 81 Haiku 4.5) organized across 13 functional sections using TDD-aware coordination.
+Claude Orchestra is a multi-agent development system with **117 specialized agents** (1 Opus + 35 Sonnet + 81 Haiku) organized across 13 functional sections using TDD-aware coordination.
 
 All agents use the direct Claude API. Agent definitions are stored as markdown files in `src/agents/`.
 
@@ -223,13 +223,13 @@ cco credentials delete api_key
 1. User provides requirement
 2. Initialize Knowledge Manager
 3. All agents spawn in parallel (ONE message)
-4. Architect analyzes and designs (Opus 4.1)
-5. TDD Agent writes tests FIRST (Sonnet 4.5)
-6. Language specialists implement (Haiku 4.5)
-7. Test engineers validate coverage (Sonnet 4.5)
-8. Security auditors review (Sonnet 4.5)
-9. Documentation writers update docs (Haiku 4.5)
-10. Architect reviews and approves (Opus 4.1)
+4. Architect analyzes and designs (Opus)
+5. TDD Agent writes tests FIRST (Sonnet)
+6. Language specialists implement (Haiku)
+7. Test engineers validate coverage (Sonnet)
+8. Security auditors review (Sonnet)
+9. Documentation writers update docs (Haiku)
+10. Architect reviews and approves (Opus)
 
 **Key Principle**: Tests written BEFORE implementation.
 

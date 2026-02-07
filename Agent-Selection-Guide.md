@@ -1,6 +1,6 @@
 # Agent Selection Guide
 
-A practical guide for choosing the right agents from the Claude Orchestra's **117 specialized agents** (1 Opus 4.1 + 35 Sonnet 4.5 + 81 Haiku 4.5). Smart agent selection is key to efficient, high-quality development.
+A practical guide for choosing the right agents from the Claude Orchestra's **117 specialized agents** (1 Opus + 35 Sonnet + 81 Haiku). Smart agent selection is key to efficient, high-quality development.
 
 ## Quick Selection Process
 
@@ -24,11 +24,11 @@ These agents should be part of almost every project:
 
 | Agent | Model | Why Always Include |
 |-------|-------|-------------------|
-| **Chief Architect** | Opus 4.1 | Strategic decisions, coordinates agents |
-| **TDD Coding Agent** | Sonnet 4.5 | Ensures tests written before implementation |
-| **QA Engineer** | Sonnet 4.5 | Integration testing, E2E tests |
-| **Security Auditor** | Sonnet 4.5 | Security review, vulnerability scanning |
-| **Documentation Lead** | Haiku 4.5 | Technical documentation, keeps docs updated |
+| **Chief Architect** | Opus | Strategic decisions, coordinates agents |
+| **TDD Coding Agent** | Sonnet | Ensures tests written before implementation |
+| **QA Engineer** | Sonnet | Integration testing, E2E tests |
+| **Security Auditor** | Sonnet | Security review, vulnerability scanning |
+| **Documentation Lead** | Haiku | Technical documentation, keeps docs updated |
 
 **Minimum viable team: 5 agents**
 

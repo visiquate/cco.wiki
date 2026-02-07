@@ -11,7 +11,7 @@ The Knowledge Manager provides persistent knowledge storage and retrieval across
 - **Pre-Compaction Capture**: Automatically stores critical knowledge before compaction
 - **Post-Compaction Retrieval**: Restores relevant context after compaction
 - **Knowledge Types**: architecture, decision, implementation, configuration, credential, issue, pattern, general
-- **Agent Integration**: Works seamlessly with all 117 orchestra agents (1 Opus 4.1 + 35 Sonnet 4.5 + 81 Haiku 4.5)
+- **Agent Integration**: Works seamlessly with all 117 orchestra agents (1 Opus + 35 Sonnet + 81 Haiku)
 
 ## Architecture
 

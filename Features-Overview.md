@@ -87,9 +87,9 @@ cco credentials delete AWS_KEY
 
 | Model | Agent Count | Use Cases |
 |-------|-------------|-----------|
-| **Opus 4.1** | 1 | Chief Architect -- strategic decisions, architecture design, coordination |
-| **Sonnet 4.5** | 35 | Intelligent managers, code reviewers, security auditors, QA engineers, complex implementations |
-| **Haiku 4.5** | 81 | Language specialists, basic coding, simple documentation, lightweight utilities |
+| **Opus** | 1 | Chief Architect -- strategic decisions, architecture design, coordination |
+| **Sonnet** | 35 | Intelligent managers, code reviewers, security auditors, QA engineers, complex implementations |
+| **Haiku** | 81 | Language specialists, basic coding, simple documentation, lightweight utilities |
 | **Total** | **117** | |
 
 **Agent Categories:**
@@ -192,11 +192,11 @@ Interactive monitoring and control interface:
 
 Test-Driven Development built into the workflow:
 
-1. **Requirements Analysis** -- Architect designs system (Opus 4.1)
-2. **Test-First Development** -- TDD agent writes failing tests (Sonnet 4.5)
-3. **Implementation** -- Language specialists implement features (Haiku 4.5)
-4. **Quality Assurance** -- Security and testing validation (Sonnet 4.5)
-5. **Documentation** -- Automatic documentation generation (Haiku 4.5)
+1. **Requirements Analysis** -- Architect designs system (Opus)
+2. **Test-First Development** -- TDD agent writes failing tests (Sonnet)
+3. **Implementation** -- Language specialists implement features (Haiku)
+4. **Quality Assurance** -- Security and testing validation (Sonnet)
+5. **Documentation** -- Automatic documentation generation (Haiku)
 
 ### Autonomous Error Recovery
 

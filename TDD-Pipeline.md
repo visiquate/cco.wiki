@@ -4,12 +4,12 @@ A comprehensive guide to the Test-Driven Development methodology used by the Cla
 
 ## Overview
 
-The TDD-aware pipeline ensures that the Claude Orchestra's **117 agents** (1 Opus 4.1 + 35 Sonnet 4.5 + 81 Haiku 4.5) follow proper Test-Driven Development methodology while maintaining high parallelism and efficiency.
+The TDD-aware pipeline ensures that the Claude Orchestra's **117 agents** (1 Opus + 35 Sonnet + 81 Haiku) follow proper Test-Driven Development methodology while maintaining high parallelism and efficiency.
 
 **Key Features:**
 - Tests written before implementation (Red-Green-Refactor cycle)
-- Dedicated TDD Coding Agent (Sonnet 4.5) writes all failing tests
-- Chief Architect Leadership (Opus 4.1) with Sonnet 4.5 fallback
+- Dedicated TDD Coding Agent (Sonnet) writes all failing tests
+- Chief Architect Leadership (Opus) with Sonnet fallback
 - Knowledge Manager coordination for persistent memory across agents
 - QA Engineer enhances tests in a review phase
 
@@ -19,7 +19,7 @@ The TDD-aware pipeline ensures that the Claude Orchestra's **117 agents** (1 Opu
 User Requirements
        |
        v
-Chief Architect (Opus 4.1) -- Independent
+Chief Architect (Opus) -- Independent
        |
        v
 Store Architecture in Knowledge Manager
@@ -87,7 +87,7 @@ Task("Chief Architect",
 
 All Phase 1 agents are spawned in a single message and work in parallel.
 
-**TDD Coding Agent (Sonnet 4.5) -- Writes Tests FIRST:**
+**TDD Coding Agent (Sonnet) -- Writes Tests FIRST:**
 
 ```javascript
 Task("TDD Coding Agent",
@@ -100,7 +100,7 @@ Task("TDD Coding Agent",
   "fullstack-developer", "sonnet-4.5")
 ```
 
-**Language Specialists (Haiku 4.5) -- Implement to Pass Tests:**
+**Language Specialists (Haiku) -- Implement to Pass Tests:**
 
 ```javascript
 Task("Python Expert",

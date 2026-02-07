@@ -6,9 +6,9 @@ Detailed cost breakdown, savings calculations, and ROI analysis for Claude Orche
 
 | Model | Input (per 1M tokens) | Output (per 1M tokens) | Use Case |
 |-------|----------------------|------------------------|----------|
-| Claude Opus 4.1 | $15 | $75 | Complex reasoning, planning |
-| Claude Sonnet 4.5 | $3 | $15 | Balanced, intelligent tasks |
-| Claude Haiku 4.5 | $0.80 | $4 | Simple, fast tasks |
+| Claude Opus | $15 | $75 | Complex reasoning, planning |
+| Claude Sonnet | $3 | $15 | Balanced, intelligent tasks |
+| Claude Haiku | $0.80 | $4 | Simple, fast tasks |
 
 **Blended cost per 1M tokens (input + output):**
 
@@ -121,9 +121,9 @@ Actual token usage varies by task complexity. These are typical values for moder
 
 A single developer using Claude Orchestra achieves 2.8-4.4x productivity gains. The system uses 117 specialized agents organized across three model tiers:
 
-- **1 agent** on Opus 4.1 (Chief Architect -- strategic decisions)
-- **35 agents** on Sonnet 4.5 (managers, reviewers, complex coding)
-- **81 agents** on Haiku 4.5 (basic coders, documentation, utilities)
+- **1 agent** on Opus (Chief Architect -- strategic decisions)
+- **35 agents** on Sonnet (managers, reviewers, complex coding)
+- **81 agents** on Haiku (basic coders, documentation, utilities)
 
 ### Velocity Comparison
 

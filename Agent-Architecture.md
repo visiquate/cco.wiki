@@ -6,7 +6,7 @@ This page describes the agent system architecture in Claude Orchestra, including
 
 Claude Orchestra features **117 specialized agents** organized across 13 functional sections and 15 agent types. All agent definitions are stored as markdown files with YAML frontmatter in `src/agents/`.
 
-**Total Agents**: 117 = 1 Opus 4.1 + 35 Sonnet 4.5 + 81 Haiku 4.5
+**Total Agents**: 117 = 1 Opus + 35 Sonnet + 81 Haiku
 
 ## Model Tiers
 
@@ -14,18 +14,18 @@ All agents use the direct Claude API with three model tiers optimized for comple
 
 | Model | Count | Use Cases | Identifier |
 |-------|-------|-----------|------------|
-| **Opus 4.1** | 1 | Strategic decisions, architecture | `anthropic/claude-opus-4-20250805` |
-| **Sonnet 4.5** | 35 | Managers, reviewers, complex coding | `anthropic/claude-sonnet-4-20250514` |
-| **Haiku 4.5** | 81 | Basic coding, simple docs, utilities | `anthropic/claude-haiku-4-20250514` |
+| **Opus** | 1 | Strategic decisions, architecture | `anthropic/claude-opus-4-20250805` |
+| **Sonnet** | 35 | Managers, reviewers, complex coding | `anthropic/claude-sonnet-4-20250514` |
+| **Haiku** | 81 | Basic coding, simple docs, utilities | `anthropic/claude-haiku-4-20250514` |
 
 ### Model Selection Guidelines
 
-**Use Opus 4.1 for:**
+**Use Opus for:**
 - Chief Architect role only
 - Strategic decision-making
 - Cross-system coordination
 
-**Use Sonnet 4.5 for:**
+**Use Sonnet for:**
 - Intelligent managers (TDD Coding Agent, Backend Architect)
 - Code reviewers and security auditors
 - QA engineers and test automation
@@ -33,7 +33,7 @@ All agents use the direct Claude API with three model tiers optimized for comple
 - DevOps orchestration
 - Research and analysis
 
-**Use Haiku 4.5 for:**
+**Use Haiku for:**
 - Language specialists (Python, Go, Rust, Swift, Flutter)
 - Simple documentation writers
 - Utility tools and helpers
@@ -44,9 +44,9 @@ All agents use the direct Claude API with three model tiers optimized for comple
 
 | Model | Agent Count | % of Fleet | Cost Profile |
 |-------|------------|-----------|-------------|
-| Haiku 4.5 | 81 | 69.2% | Cost-effective for structured tasks |
-| Sonnet 4.5 | 35 | 29.9% | Complex reasoning and coding |
-| Opus 4.1 | 1 | 0.8% | Strategic leadership only |
+| Haiku | 81 | 69.2% | Cost-effective for structured tasks |
+| Sonnet | 35 | 29.9% | Complex reasoning and coding |
+| Opus | 1 | 0.8% | Strategic leadership only |
 
 ## Agent File Structure
 
@@ -98,21 +98,21 @@ The orchestra uses 15 specialized agent types instead of generic roles. This spe
 
 | Type | Count | % of Fleet | Primary Model |
 |------|-------|-----------|---------------|
-| backend-dev | 30 | 25.9% | Sonnet 4.5 |
+| backend-dev | 30 | 25.9% | Sonnet |
 | researcher | 17 | 14.7% | Sonnet/Haiku |
 | deployment-engineer | 15 | 12.9% | Sonnet/Haiku |
-| system-architect | 10 | 8.6% | Sonnet 4.5 |
+| system-architect | 10 | 8.6% | Sonnet |
 | planner | 7 | 6.0% | Sonnet/Haiku |
-| security-auditor | 7 | 6.0% | Sonnet 4.5 |
-| technical-writer | 7 | 6.0% | Haiku 4.5 |
-| test-automator | 6 | 5.2% | Sonnet 4.5 |
-| coder | 4 | 3.4% | Haiku 4.5 |
-| reviewer | 3 | 2.6% | Sonnet 4.5 |
-| debugger | 2 | 1.7% | Sonnet 4.5 |
+| security-auditor | 7 | 6.0% | Sonnet |
+| technical-writer | 7 | 6.0% | Haiku |
+| test-automator | 6 | 5.2% | Sonnet |
+| coder | 4 | 3.4% | Haiku |
+| reviewer | 3 | 2.6% | Sonnet |
+| debugger | 2 | 1.7% | Sonnet |
 | ux-designer | 2 | 1.7% | Sonnet/Haiku |
-| python-expert | 2 | 1.7% | Sonnet 4.5 |
-| ios-developer | 2 | 1.7% | Sonnet 4.5 |
-| mobile-developer | 2 | 1.7% | Sonnet 4.5 |
+| python-expert | 2 | 1.7% | Sonnet |
+| ios-developer | 2 | 1.7% | Sonnet |
+| mobile-developer | 2 | 1.7% | Sonnet |
 
 ## Agent Categories (13 Sections)
 
@@ -267,7 +267,7 @@ A Python expert implementing clean, maintainable code following PEP 8 standards.
 ## Anti-Patterns to Avoid
 
 1. **Don't use "coder" for specialized tasks** -- use backend-dev, security-auditor, etc.
-2. **Don't use Sonnet 4.5 for simple documentation** -- use Haiku 4.5 technical-writer
+2. **Don't use Sonnet for simple documentation** -- use Haiku technical-writer
 3. **Don't mix architectural review with coding** -- use system-architect for design
 4. **Don't skip test-automator in TDD workflow** -- ensures test-first methodology
 
@@ -298,9 +298,9 @@ This enables:
 cco/
 ├── src/
 │   └── agents/                    # Agent definitions (117 files)
-│       ├── chief-architect.md     # Opus 4.1
-│       ├── tdd-coding-agent.md    # Sonnet 4.5
-│       ├── python-specialist.md   # Haiku 4.5
+│       ├── chief-architect.md     # Opus
+│       ├── tdd-coding-agent.md    # Sonnet
+│       ├── python-specialist.md   # Haiku
 │       └── ...
 ├── build.rs                       # Build script
 └── config/
@@ -317,7 +317,7 @@ cco/
 
 ### Agent quality seems low
 
-1. Check if agent is using correct model (Sonnet 4.5 vs Haiku 4.5)
+1. Check if agent is using correct model (Sonnet vs Haiku)
 2. Verify task complexity matches model capability
 3. Review knowledge base for relevant context
 4. Consider combining multiple agent types
@@ -325,7 +325,7 @@ cco/
 ### Cost unexpectedly high
 
 1. Check agent-to-Haiku ratio in operations
-2. Identify high-token agents (use Haiku 4.5 where possible)
+2. Identify high-token agents (use Haiku where possible)
 3. Review task complexity -- simplify if possible
 4. Batch similar tasks for efficiency
 

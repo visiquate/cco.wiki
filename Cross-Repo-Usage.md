@@ -21,7 +21,7 @@ Applied to every Claude Code session. Contains:
 
 **Location:** `langstons/cco` repository
 
-- 117 agent definitions (1 Opus 4.1, 35 Sonnet 4.5, 81 Haiku 4.5)
+- 117 agent definitions (1 Opus, 35 Sonnet, 81 Haiku)
 - Direct Anthropic Claude API integration
 - Coordination protocols via Knowledge Manager
 - Single source of truth for the orchestra
@@ -118,9 +118,9 @@ The orchestra selects agents based on keywords in the request:
 
 **Always included** for any complex task:
 
-- Chief Architect (Opus 4.1) -- coordinates everything
-- Security Auditor (Sonnet 4.5) -- security is always critical
-- QA Engineer (Sonnet 4.5) -- quality is always critical
+- Chief Architect (Opus) -- coordinates everything
+- Security Auditor (Sonnet) -- security is always critical
+- QA Engineer (Sonnet) -- quality is always critical
 
 ### Manual Override
 
