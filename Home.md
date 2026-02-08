@@ -8,7 +8,9 @@
 - **Intelligent Command Classification** -- Embedded LLM auto-approves safe READ operations, reducing friction by 60-80%
 - **Persistent Knowledge Manager** -- Semantic search powered memory that survives conversation compactions with zero data loss
 - **Secure Credential Management** -- OS keyring integration with AES-256-GCM encryption, audit logging, and automatic rotation tracking
+- **Autopilot Mode** -- Autonomous agent coordination with natural interruption, progress updates, and safety gates
 - **Real-Time Cost Monitoring** -- Track API usage, per-agent costs, and session spending across all model tiers
+- **Embedded Plugin System** -- All 137 plugin files compiled into a single binary for zero-dependency distribution
 
 ## Agent Distribution
 
@@ -42,6 +44,9 @@ cco knowledge search "authentication"
 
 # View orchestra stats
 cco orchestra stats
+
+# Launch autopilot for autonomous development
+/autopilot Build a REST API with JWT authentication
 ```
 
 ## Wiki Navigation
@@ -52,6 +57,7 @@ cco orchestra stats
 | [Configuration](Configuration) | Configuration file format, options reference, environment variables, and examples |
 | [Commands Reference](Commands-Reference) | Complete reference for all CCO commands and subcommands |
 | [Features Overview](Features-Overview) | Detailed look at all CCO capabilities and performance benchmarks |
+| [Autopilot Mode](Orchestration-Guide#autopilot-mode) | Autonomous multi-agent coordination with natural interruption |
 | [Troubleshooting](Troubleshooting) | Solutions for common issues, error messages, and diagnostic commands |
 
 ## Architecture Overview
@@ -91,6 +97,8 @@ CCO follows a Test-Driven Development workflow:
 3. **Parallel Implementation** -- Language specialists implement features (Haiku)
 4. **Quality Assurance** -- Security auditors and test engineers validate (Sonnet)
 5. **Documentation** -- Documentation agents update docs in parallel (Haiku)
+
+With **Autopilot Mode**, the entire pipeline runs autonomously with progress updates every 2 minutes and natural interruption support.
 
 ---
 

@@ -8,6 +8,50 @@ Claude Orchestra is a multi-agent development system with **117 specialized agen
 
 All agents use the direct Claude API. Agent definitions are stored as markdown files in `src/agents/`.
 
+## Autopilot Mode
+
+Autopilot Mode enables the Chief Architect to work autonomously for extended periods with minimal human intervention.
+
+### Starting Autopilot
+
+```
+/autopilot Build a REST API with JWT authentication and Docker deployment
+```
+
+The Chief Architect will:
+1. Analyze the goal and break it into phases
+2. Strategically spawn agents based on task needs
+3. Make technical decisions autonomously
+4. Report progress every 2 minutes
+5. Complete the entire task end-to-end
+
+### Control Commands
+
+| Command | Description |
+|---------|-------------|
+| `/autopilot <goal>` | Start autonomous session with a goal |
+| `/autopilot-resume` | Resume after natural pause |
+| `/autopilot-stop` | Stop and show completion summary |
+| `/autopilot-status` | Check progress without interrupting |
+
+### Natural Interruption
+
+Send any message during autopilot to pause execution. The Chief Architect will:
+- Complete the current agent's work
+- Save progress to Knowledge Manager
+- Present a status update
+- Wait for your instructions
+
+Resume with `/autopilot-resume` or redirect with a new `/autopilot <new-goal>`.
+
+### Safety Features
+
+- **Max Runtime:** 4-hour limit (configurable)
+- **Approval Gates:** Destructive operations require user confirmation
+- **Decision Audit Trail:** All decisions logged in Knowledge Manager
+- **Progress Updates:** Every 2 minutes with current status and completed items
+- **Error Recovery:** Automatic retry with escalation for persistent failures
+
 ## The Primary Rule: Delegate Everything
 
 **The orchestrator is a coordinator, not a coder.**
@@ -300,6 +344,27 @@ cco credentials check-rotation
 8. **TDD principle** -- Tests written BEFORE implementation
 9. **Document as you build** -- Documentation agents run in parallel
 10. **Test everything** -- QA agents ensure quality
+
+## Model Tier Enforcement
+
+The orchestrator enforces correct model tier assignment for every agent spawn. A mandatory lookup table prevents accidentally running Haiku-tier agents on expensive Opus/Sonnet models.
+
+### Model Tier Reference
+
+| Agent Type | Model | Examples |
+|-----------|-------|----------|
+| Chief Architect | Opus | Strategic decisions, architecture design |
+| Managers/Reviewers | Sonnet | Code Review, Security Audit, TDD, DevOps, QA |
+| Language Specialists | Haiku | Python, Go, Rust, Swift, Flutter coding |
+| Documentation | Haiku | Technical Writer, API Documenter |
+| Utilities | Haiku | Git Flow, DX Optimizer, Research |
+
+### Verification
+
+Before spawning any agent, the orchestrator checks:
+- [ ] Is the model tier correct per the lookup table?
+- [ ] Am I not using Opus for a Haiku-tier task?
+- [ ] Am I not using Sonnet for simple coding?
 
 ## Performance Characteristics
 

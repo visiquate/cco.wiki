@@ -125,6 +125,10 @@ cco config set updates.channel stable
 
 > Note: If GitHub API rate limits are hit during metadata fetch, you can provide a `GITHUB_TOKEN` in the environment to raise limits. Artifact downloads remain unauthenticated.
 
+### Checksum Verification
+
+Checksums are generated after artifact download to prevent mismatches between the binary and checksum file. This ensures that the checksums always match the downloaded artifacts.
+
 ### Time Required
 
 - Check only: 2-5 seconds
@@ -141,6 +145,18 @@ The update process is safe and does not interrupt running services:
 3. **Verification**: New binary is tested before confirming success
 4. **Rollback available**: If verification fails, previous version is restored
 
+### Daemon Auto-Restart (v2026.2.20)
+
+After a successful `cco update`, the daemon automatically detects the new binary and restarts:
+
+1. `cco update` downloads and installs the new binary
+2. The daemon detects the version mismatch
+3. Daemon gracefully shuts down
+4. New daemon process starts with the updated binary
+5. User's command continues normally
+
+This eliminates the need to manually restart the daemon after updates.
+
 ### After Update
 
 After a successful update:
@@ -150,9 +166,7 @@ Restart CCO to use the new version.
 ```
 
 **When using daemon mode:**
-```bash
-cco daemon restart
-```
+The daemon automatically restarts after update, so no manual action is needed.
 
 **When running directly:**
 - Stop the current instance (Ctrl+C)
@@ -274,8 +288,8 @@ if cco update --check 2>&1 | grep -q "New version available"; then
     cco update --yes
 
     if cco daemon status > /dev/null 2>&1; then
-        echo "Restarting daemon..."
-        cco daemon restart
+        echo "Daemon will auto-restart..."
+        # No manual restart needed - daemon auto-restarts after update
     fi
 
     echo "Update complete"
@@ -535,7 +549,7 @@ A: With auto-install disabled (default), updates only happen when you run `cco u
 A: Yes. Updates require outbound HTTPS (port 443) to GitHub and approximately 50-100 MB bandwidth per update. If behind a proxy, set `HTTPS_PROXY` environment variable.
 
 **Q: What happens to running services during update?**
-A: Running services are not interrupted. The daemon continues using the old binary until restarted with `cco daemon restart`.
+A: Running services are not interrupted. The daemon continues using the old binary until restarted with `cco daemon restart`. With daemon auto-restart (v2026.2.20+), the daemon automatically restarts after update.
 
 **Q: What is the difference between stable and beta channels?**
 

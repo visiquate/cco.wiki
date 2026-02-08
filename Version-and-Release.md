@@ -2,11 +2,11 @@
 
 ## Version Format
 
-CCO uses a date-based versioning system: **`YYYY.MM.N`**
+CCO uses a sequential versioning system: **`YYYY.MM.N`**
 
 - **YYYY** -- four-digit year
 - **MM** -- month (1-12)
-- **N** -- release counter within the month (increments per release, resets to 1 on new month)
+- **N** -- sequential release number within the month (NOT the day of month; increments per release, resets to 1 on new month)
 
 ### Examples
 
@@ -16,11 +16,15 @@ v2025.12.38    December 2025, 38th release (next)
 v2026.1.1      January 2026, 1st release (month reset)
 ```
 
+Note: The third component (N) is a sequential counter, NOT the day of the month. v2026.2.20 means the 20th release in February 2026, not February 20th.
+
 ### Build Metadata
 
 The compiled binary includes a git hash for traceability: `YYYY.MM.DD+<git-hash>` (e.g., `2025.11.18+ff0d033`). The 7-character short hash is captured automatically by `build.rs` at compile time. If git is unavailable, "unknown" is used as a fallback.
 
 **Important:** The git hash is not used in version comparisons. Two binaries built from different commits on the same date are considered the same version.
+
+**Reproducible Builds:** CI workflows use `BUILD_DATE` derived from the git commit timestamp rather than the current date, ensuring identical builds from the same commit.
 
 ## Building
 
@@ -152,7 +156,8 @@ The CCO daemon automatically detects when the CLI binary has a newer version and
 2. Versions are compared by date components (year, month, day)
 3. If an update is needed, the user sees: `Daemon version older than cco binary, auto-updating...`
 4. The daemon stops gracefully, the binary is replaced, and the daemon restarts
-5. The user's command continues normally
+5. After `cco update`, the daemon automatically detects the new binary and restarts itself
+6. The user's command continues normally
 
 ### Version Comparison
 

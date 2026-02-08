@@ -21,6 +21,7 @@
 * [Credential Management](Credential-Management)
 * [Hooks (Command Classification)](Hooks-User-Guide)
 * [Terminal UI](Terminal-UI)
+* [Autopilot Mode](Orchestration-Guide#autopilot-mode)
 * [Auto-Update](Auto-Update)
 
 ### Cost & Models

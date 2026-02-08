@@ -2,7 +2,31 @@
 
 ## Core Features
 
-### 1. Intelligent Command Classification
+### 1. Autopilot Mode (NEW in v2026.2.20)
+
+Autonomous agent coordination with minimal human intervention:
+
+**Usage:**
+```bash
+# Start autonomous session
+/autopilot Build a REST API with JWT authentication
+
+# Control commands
+/autopilot-resume     # Resume after pause
+/autopilot-stop       # Stop and show summary
+/autopilot-status     # Check status without interrupting
+```
+
+**Capabilities:**
+- **Autonomous Coordination** -- Chief Architect works independently for hours
+- **Natural Interruption** -- Send any message to pause; resume with `/autopilot-resume`
+- **Progress Updates** -- Automatic status reports every 2 minutes
+- **Safety Gates** -- Approval required for destructive operations and high-risk decisions
+- **Decision Audit Trail** -- Complete record of all autonomous decisions
+- **Max Runtime** -- 4-hour safety limit with configurable extensions
+- **Strategic Agent Spawning** -- Chief Architect selects and coordinates agents based on task needs
+
+### 2. Intelligent Command Classification
 
 CCO embeds a Qwen2.5-Coder LLM that classifies Bash commands as READ/CREATE/UPDATE/DELETE:
 
@@ -26,7 +50,7 @@ git commit -m "message"                   # Permission required
 - Maintains security for dangerous operations
 - No API calls, runs locally
 
-### 2. Knowledge Manager
+### 3. Knowledge Manager
 
 Persistent memory that survives conversation compactions:
 
@@ -50,7 +74,7 @@ cco knowledge stats
 - **Cross-Agent Communication** -- Agents share context through the knowledge base
 - **Hierarchical Organization** -- Structured knowledge with agent attribution
 
-### 3. Credential Management
+### 4. Credential Management
 
 Secure credential storage with OS keyring integration:
 
@@ -79,7 +103,7 @@ cco credentials delete AWS_KEY
 - **Rate Limiting** -- 10 attempts per 60 seconds per credential to prevent brute-force attacks
 - **Automatic Rotation Tracking** -- Configurable per-credential rotation policies
 
-### 4. Multi-Agent Orchestration
+### 5. Multi-Agent Orchestration
 
 117 specialized agents organized across 13 functional categories:
 
@@ -112,7 +136,7 @@ cco knowledge store "Edit: filename - changes" --type edit --agent agent-name
 cco knowledge store "Task complete: task" --type completion --agent agent-name
 ```
 
-### 5. Cost Monitoring
+### 6. Cost Monitoring
 
 Real-time API usage tracking:
 
@@ -130,17 +154,18 @@ cco cost agents
 cco cost export --format csv
 ```
 
-### 6. Background Daemon
+### 7. Background Daemon
 
 Long-running daemon for continuous operation:
 
 - **System Tray Integration** -- macOS/Linux system tray presence
 - **Health Monitoring** -- Automatic agent health checks
 - **Auto-Restart** -- Recovers from crashes automatically
+- **Auto-Restart on Update** -- Daemon detects and picks up newly installed binaries after `cco update`
 - **Metrics Collection** -- Real-time performance tracking
 - **API Server** -- RESTful API for external integrations
 
-### 7. Terminal User Interface (TUI)
+### 8. Terminal User Interface (TUI)
 
 Interactive monitoring and control interface:
 
@@ -149,6 +174,17 @@ Interactive monitoring and control interface:
 - **Log Streaming** -- Live log viewer with filtering
 - **Resource Monitoring** -- CPU, memory, and token usage
 - **Keyboard Shortcuts** -- Efficient navigation and control
+- **Subagent Thread Visualization** -- View subagent threads as indented tree under parent conversations, showing model tier, agent type, description, and per-agent cost
+- **Time-Filtered Cost Views** -- Filter cost dashboard by today, this week, or this month
+
+### 9. Embedded Plugin System (NEW in v2026.2.20)
+
+All 137 plugin files (skills, commands, agents) are embedded directly in the CCO binary:
+
+- **Single Binary Distribution** -- No external dependencies or plugin directories needed
+- **Works from Any Directory** -- Skills available regardless of working directory
+- **Compile-Time Embedding** -- Plugin files baked into binary via `build.rs`
+- **Unified Architecture** -- All hooks, skills, and commands in single `cco-plugin/` directory
 
 ## Agent Categories
 
@@ -303,8 +339,8 @@ Self-updating binary with smart update logic:
 
 VisiQuate versioning format (YYYY.MM.N):
 
-- **Date-Based** -- Easy to understand release dates
-- **Monthly Resets** -- Fresh numbering each month
+- **Sequential** -- YYYY.MM.N format (year, month, release sequence number)
+- **Monthly Counters** -- Release counter increments within each month, resets to 1 on new month
 - **Semantic Clarity** -- No breaking change confusion
 
 ## Performance Benchmarks
@@ -329,15 +365,14 @@ VisiQuate versioning format (YYYY.MM.N):
 ### Coming Soon
 
 - **Web UI** -- Browser-based dashboard
-- **Plugin System** -- Custom agent plugins
 - **Team Collaboration** -- Multi-user support
 - **Cloud Sync** -- Cross-device knowledge sync
+- **Advanced Analytics** -- ML-powered insights
 
 ### Future Roadmap
 
 - **Local LLM Support** -- ccproxy integration
 - **Custom Model Fine-tuning** -- Organization-specific models
-- **Advanced Analytics** -- ML-powered insights
 - **Enterprise Features** -- SSO, SAML, compliance reporting
 
 ## Next Steps

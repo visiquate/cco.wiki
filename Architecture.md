@@ -147,6 +147,16 @@ graph TD
 
 **Cost optimization:** 69.2% of agents use the most cost-effective model (Haiku), achieving 44% cost savings compared to running all agents on Sonnet.
 
+### Enforcement (v2026.2.20)
+
+The orchestrator now includes a mandatory model tier lookup table in its system prompt. Before spawning any agent, it must verify the correct model tier:
+
+- **Opus**: Only Chief Architect (1 agent)
+- **Sonnet**: Managers, reviewers, security, QA, DevOps (35 agents)
+- **Haiku**: Language specialists, documentation, utilities (81 agents)
+
+Incorrect model assignment (e.g., running a Python Specialist on Sonnet) is flagged as a violation.
+
 ## Agent Categories
 
 ### Leadership (Opus -- 1 agent)
@@ -282,6 +292,33 @@ At 80% context usage, a pre-compaction hook automatically extracts and stores cr
 - Integration configurations (Salesforce, Authentik, APIs)
 - Credential inventory (encrypted)
 - Agent states (completed, in_progress, blocked)
+
+## Embedded Plugin System
+
+As of v2026.2.20, all plugin files are embedded directly into the CCO binary at compile time:
+
+### What's Embedded
+
+| Category | Count | Purpose |
+|----------|-------|---------|
+| Agent definitions | 117 | Specialized agent prompts (markdown with YAML frontmatter) |
+| Skills | ~10 | User-invocable skills (/autopilot, /autopilot-resume, etc.) |
+| Commands | ~10 | CLI commands and hooks |
+| **Total** | **137** | All in `cco-plugin/` directory |
+
+### Benefits
+
+- **Single binary distribution** -- No need to ship or manage external plugin directories
+- **Works from any directory** -- Skills and agents available regardless of working directory
+- **Compile-time validation** -- Build fails if plugin files are malformed
+- **No version mismatch** -- Plugin version always matches binary version
+
+### How It Works
+
+1. `cco-plugin/` directory contains all skills, commands, and agent definitions
+2. `build.rs` reads and embeds all files at compile time using Rust's `include_str!`
+3. At runtime, CCO writes embedded files to a temporary directory when needed
+4. Claude Code receives the plugin directory via `--plugin-dir` flag
 
 ## Autonomous Operation
 
@@ -470,6 +507,7 @@ The Security Auditor has authority to **block deployment** for critical vulnerab
 | Intelligent Agents (35) | Claude Sonnet | Complex reasoning, review, security |
 | Basic Agents (81) | Claude Haiku | Coding, docs, utilities |
 | Knowledge Store | LanceDB | Vector database (384-dim embeddings) |
+| Embedded Plugins | Rust (build.rs) | 137 files compiled into binary at build time |
 | API | Direct Anthropic API | Cloud-based model access |
 | CLI | Rust | Application binary |
 
@@ -483,14 +521,16 @@ cc-orchestra/
       python-specialist.md     # Haiku
       security-auditor.md      # Sonnet
       ...
-    orchestra-conductor.js     # Main orchestration
-    knowledge-manager.js       # Knowledge base integration
     lib.rs, router.rs, ...     # Rust application code
+  cco-plugin/                  # Embedded plugin system (NEW)
+    skills/                    # User-invocable skills
+    commands/                  # CLI commands and hooks
+    agents/                    # Agent spawn configurations
   config/
     orchestra-meta.json        # Auto-generated from markdown
   data/
     knowledge/                 # Per-repository LanceDB stores
-  build.rs                     # Processes agent markdown at compile time
+  build.rs                     # Embeds agents + plugins at compile time
 ```
 
 Agent definitions are stored as markdown files with YAML frontmatter in `src/agents/`. The `build.rs` script automatically parses all files and registers agents at compile time.
